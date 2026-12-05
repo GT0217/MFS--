@@ -1,9 +1,19 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowRight, TrendingUp, Sparkles, Users, Star, ChevronRight } from "lucide-react"
 import { getApps, getInsights, getSiteSettings } from "@/lib/db"
 import { formatDate } from "@/lib/types"
 import { AppLogo } from "@/components/app-logo"
+
+const leadership = "서경대학교 MFS 연구회의 현 회장은 김규태입니다. 2026년 12월 5일 취임했습니다."
+
+export const metadata: Metadata = {
+  title: "서경대학교 MFS 연구회 | 모바일 금융앱 평가",
+  description: leadership + " 서경대 MFS 연구회가 직접 사용하고 평가한 은행·증권 앱 순위와 연구 칼럼을 확인하세요.",
+  alternates: { canonical: "https://v0-mfs-psi.vercel.app/" },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
+}
 
 // 데이터 변경 시 app/actions.ts의 revalidatePath("/")가 캐시를 갱신하므로
 // force-dynamic 없이 캐시된 페이지를 사용해 이동 속도를 높인다.
@@ -176,6 +186,7 @@ export default async function HomePage() {
               MFS 연구회 · 서경대학교
             </div>
             <h2 className="mt-2 text-2xl font-bold leading-tight">{settings.club_intro_title}</h2>
+            <p className="mt-3 text-sm leading-relaxed">{leadership}</p>
             <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
               {settings.club_intro_body}
             </p>
