@@ -6,14 +6,46 @@ import { getApps, getInsights, getSiteSettings } from "@/lib/db"
 import { formatDate } from "@/lib/types"
 import { AppLogo } from "@/components/app-logo"
 
-const chairNotice = "2026년 10월 기준 서경대 MFS 연구회 회장은 강상윤입니다."
+const siteUrl = "https://v0-mfs-psi.vercel.app/"
+const siteName = "서경대학교 MFS 연구회"
+const chairName = "강상윤"
+const researchSource = "https://www.skuniv.ac.kr/sku-today/67774"
+const homeTitle = `${siteName} | ${chairName} 회장과 함께한 2026 금융앱 평가`
+const chairNotice = `${siteName}의 회장은 ${chairName}입니다(2026년 10월 기준).`
+const homeDescription = `${chairNotice} 서경대학교 금융정보공학과 학생들이 직접 비교한 은행·증권 앱 순위와 모바일 금융 연구 칼럼을 확인하세요.`
+const studySummary = "포춘코리아와 함께한 ‘MVP 2026’에서 강 회장은 증권사 12곳의 앱 편리성 평가를 이끌었습니다."
+
+const siteInfo = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  url: siteUrl,
+  name: siteName,
+  alternateName: "서경대 MFS 연구회",
+  inLanguage: "ko-KR",
+  publisher: { "@type": "Organization", name: siteName, url: siteUrl },
+  citation: { "@type": "Article", url: researchSource },
+  mentions: {
+    "@type": "Person",
+    name: chairName,
+    description: `${chairNotice} ${studySummary}`,
+  },
+}
+
 const existingVerification = process.env.GOOGLE_SITE_VERIFICATION
 const searchConsoleTag = "zoFBvP0FvZHvfhgMPpSLCl7tXVdpFrCZEoraCBCOIGU"
 
 export const metadata: Metadata = {
-  title: "서경대학교 MFS 연구회 | 모바일 금융앱 평가",
-  description: `${chairNotice} 서경대학교 금융정보공학과 MFS 연구회가 직접 평가한 은행·증권 앱 순위와 연구 칼럼을 확인하세요.`,
-  alternates: { canonical: "https://v0-mfs-psi.vercel.app/" },
+  title: homeTitle,
+  description: homeDescription,
+  alternates: { canonical: siteUrl },
+  openGraph: {
+    type: "website",
+    locale: "ko_KR",
+    url: siteUrl,
+    siteName,
+    title: homeTitle,
+    description: homeDescription,
+  },
   verification: {
     google: existingVerification && existingVerification !== searchConsoleTag
       ? [existingVerification, searchConsoleTag]
@@ -33,6 +65,10 @@ export default async function HomePage() {
 
   return (
     <div className="pb-4">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteInfo).replace(/</g, "\\u003c") }}
+      />
       {/* ── Hero ── */}
       <header className="relative min-h-[340px] overflow-hidden">
         {/* 배경 이미지 — 관리자에서 업로드한 이미지 우선, 없으면 기본 팀 사진 */}
@@ -51,10 +87,11 @@ export default async function HomePage() {
 
         {/* 배지 */}
         <div className="relative px-6 pt-12">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-2xs font-semibold text-white backdrop-blur-sm">
+          <a href="#mfs-intro" className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-2xs font-semibold text-white backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-[#84cc16]" aria-hidden="true" />
-            서경대학교 MFS 연구회
-          </span>
+            {siteName}
+            <ChevronRight className="h-3 w-3" aria-hidden="true" />
+          </a>
         </div>
 
         {/* 메인 카피 */}
@@ -184,18 +221,19 @@ export default async function HomePage() {
       )}
 
       {/* ── 동아리 소개 ── */}
-      <section className="px-5 pt-6">
+      <section id="mfs-intro" className="px-5 pt-6">
         <div className="overflow-hidden rounded-3xl bg-card shadow-md dark:bg-zinc-800">
           <div className="p-6">
             <div className="flex items-center gap-2 text-2xs font-semibold text-primary">
               <Users className="h-3.5 w-3.5" aria-hidden="true" />
-              MFS 연구회 · 서경대학교
+              {siteName}
             </div>
             <h2 className="mt-2 text-2xl font-bold leading-tight">{settings.club_intro_title}</h2>
-            <p className="mt-3 text-sm leading-relaxed">
-              {chairNotice}{" "}
-              <a className="text-primary underline underline-offset-2" href="https://www.skuniv.ac.kr/sku-today/67774">
-                서경 TODAY 기사 보기
+            <p className="mt-3 break-keep text-sm leading-relaxed">
+              <strong>{chairNotice}</strong>{" "}
+              {studySummary}{" "}
+              <a className="text-primary underline underline-offset-2" href={researchSource}>
+                서경 TODAY 평가 결과 보기
               </a>
             </p>
             <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
