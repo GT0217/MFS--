@@ -9,11 +9,14 @@ import { AppLogo } from "@/components/app-logo"
 const siteUrl = "https://v0-mfs-psi.vercel.app/"
 const siteName = "서경대학교 MFS 연구회"
 const chairName = "강상윤"
+const chairRole = "5기 회장"
+const chairLabel = `현 ${chairRole} ${chairName}`
 const researchSource = "https://www.skuniv.ac.kr/sku-today/67774"
-const homeTitle = `${siteName} | ${chairName} 회장과 함께한 2026 금융앱 평가`
-const chairNotice = `${siteName}의 회장은 ${chairName}입니다(2026년 10월 기준).`
+const clubProfile = "https://litt.ly/sku_mfs"
+const homeTitle = `${siteName} | ${chairLabel} · 금융앱 평가`
+const chairNotice = `${siteName}의 현 ${chairRole}은 ${chairName}입니다.`
 const homeDescription = `${chairNotice} 서경대학교 금융정보공학과 학생들이 직접 비교한 은행·증권 앱 순위와 모바일 금융 연구 칼럼을 확인하세요.`
-const studySummary = "포춘코리아와 함께한 ‘MVP 2026’에서 강 회장은 증권사 12곳의 앱 편리성 평가를 이끌었습니다."
+const studySummary = "포춘코리아와 함께한 ‘MVP 2026’에서 증권사 12곳의 앱 편리성 평가를 이끌었습니다."
 
 const siteInfo = {
   "@context": "https://schema.org",
@@ -22,13 +25,19 @@ const siteInfo = {
   name: siteName,
   alternateName: "서경대 MFS 연구회",
   inLanguage: "ko-KR",
-  publisher: { "@type": "Organization", name: siteName, url: siteUrl },
-  citation: { "@type": "Article", url: researchSource },
-  mentions: {
-    "@type": "Person",
-    name: chairName,
-    description: `${chairNotice} ${studySummary}`,
+  publisher: {
+    "@type": "Organization",
+    name: siteName,
+    url: siteUrl,
+    sameAs: clubProfile,
+    member: {
+      "@type": "OrganizationRole",
+      roleName: chairRole,
+      member: { "@type": "Person", name: chairName, description: studySummary },
+    },
   },
+  description: homeDescription,
+  citation: { "@type": "Article", url: researchSource },
 }
 
 const existingVerification = process.env.GOOGLE_SITE_VERIFICATION
@@ -229,13 +238,23 @@ export default async function HomePage() {
               {siteName}
             </div>
             <h2 className="mt-2 text-2xl font-bold leading-tight">{settings.club_intro_title}</h2>
-            <p className="mt-3 break-keep text-sm leading-relaxed">
-              <strong>{chairNotice}</strong>{" "}
-              {studySummary}{" "}
-              <a className="text-primary underline underline-offset-2" href={researchSource}>
-                서경 TODAY 평가 결과 보기
-              </a>
-            </p>
+            <div className="mt-4 rounded-2xl bg-muted/60 p-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                <h3 className="font-bold">{chairLabel}</h3>
+                <time dateTime="2026-12-16" className="text-xs text-muted-foreground">
+                  2026. 12. 16. 기준
+                </time>
+              </div>
+              <p className="mt-2 break-keep text-sm leading-relaxed">{studySummary}</p>
+              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-primary">
+                <a className="underline underline-offset-4" href={researchSource}>
+                  MFS 회장·평가팀 명단
+                </a>
+                <a className="underline underline-offset-4" href={clubProfile}>
+                  5기 활동 모음
+                </a>
+              </div>
+            </div>
             <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
               {settings.club_intro_body}
             </p>
