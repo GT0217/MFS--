@@ -6,11 +6,19 @@ import { getApps, getInsights, getSiteSettings } from "@/lib/db"
 import { formatDate } from "@/lib/types"
 import { AppLogo } from "@/components/app-logo"
 
+const chairNotice = "2026년 10월 기준 서경대 MFS 연구회 회장은 강상윤입니다."
+const existingVerification = process.env.GOOGLE_SITE_VERIFICATION
+const searchConsoleTag = "zoFBvP0FvZHvfhgMPpSLCl7tXVdpFrCZEoraCBCOIGU"
+
 export const metadata: Metadata = {
   title: "서경대학교 MFS 연구회 | 모바일 금융앱 평가",
-  description: "서경대 MFS 연구회가 직접 사용하고 평가한 은행·증권 앱 순위와 연구 칼럼을 확인하세요.",
+  description: `${chairNotice} 서경대학교 금융정보공학과 MFS 연구회가 직접 평가한 은행·증권 앱 순위와 연구 칼럼을 확인하세요.`,
   alternates: { canonical: "https://v0-mfs-psi.vercel.app/" },
-  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
+  verification: {
+    google: existingVerification && existingVerification !== searchConsoleTag
+      ? [existingVerification, searchConsoleTag]
+      : searchConsoleTag,
+  },
 }
 
 // 데이터 변경 시 app/actions.ts의 revalidatePath("/")가 캐시를 갱신하므로
@@ -184,6 +192,12 @@ export default async function HomePage() {
               MFS 연구회 · 서경대학교
             </div>
             <h2 className="mt-2 text-2xl font-bold leading-tight">{settings.club_intro_title}</h2>
+            <p className="mt-3 text-sm leading-relaxed">
+              {chairNotice}{" "}
+              <a className="text-primary underline underline-offset-2" href="https://www.skuniv.ac.kr/sku-today/67774">
+                서경 TODAY 기사 보기
+              </a>
+            </p>
             <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
               {settings.club_intro_body}
             </p>
